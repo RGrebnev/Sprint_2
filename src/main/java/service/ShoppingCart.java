@@ -5,6 +5,14 @@ import model.Food;
 public class ShoppingCart {
     private Food[] cart;
 
+    private double getTotalPrice(Food food) {
+        return food.getPrice()*food.getAmount();
+    }
+
+    private double getTotalPriceDiscount(Food food) {
+        return getTotalPrice(food) - getTotalPrice(food)*food.getDiscount()/100;
+    }
+
     public ShoppingCart(Food[] cart) {
         this.cart = cart;
     }
@@ -12,7 +20,7 @@ public class ShoppingCart {
     public double getSumWithoutDiscount() {
         double sum = 0;
         for (int i = 0; i < cart.length; i++) {
-            sum += cart[i].getPrice();
+            sum += getTotalPrice(cart[i]);
         }
         return sum;
     }
@@ -21,9 +29,9 @@ public class ShoppingCart {
         double sum = 0;
         for (int i = 0; i < cart.length; i++) {
             if(cart[i].getDiscount() > 0) {
-                sum += cart[i].getPrice()*cart[i].getDiscount()/100;
+                sum += getTotalPriceDiscount(cart[i]);
             } else {
-                sum += cart[i].getPrice();
+                sum += getTotalPrice(cart[i]);
             }
         }
         return sum;
@@ -33,7 +41,7 @@ public class ShoppingCart {
         double sum = 0;
         for (int i = 0; i < cart.length; i++) {
             if(cart[i].isVegetarian()) {
-                sum += cart[i].getPrice();
+                sum += getTotalPrice(cart[i]);
             }
         }
         return sum;

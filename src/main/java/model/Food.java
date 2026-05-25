@@ -12,4 +12,8 @@ public abstract class Food implements Discountable {
     public boolean isVegetarian() {
         return this.isVegetarian;
     }
+
+    public int getAmount() {
+        return this.amount;
+    }
 }
