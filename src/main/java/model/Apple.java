@@ -1,5 +1,8 @@
 package model;
 
+import model.constants.Colour;
+import model.constants.Discount;
+
 public class Apple extends Food {
     private String colour;
 
@@ -12,8 +15,8 @@ public class Apple extends Food {
 
     @Override
     public double getDiscount() {
-        if (this.colour.equals("red")) {
-            return 60;
+        if (this.colour.equals(Colour.RED)) {
+            return Discount.DISCOUNT_AMOUNT;
         } else {
             return 0;
         }
